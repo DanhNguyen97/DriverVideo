@@ -1,0 +1,103 @@
+{
+  "title": "Mẹo đề-pa & ghép ngang không mất điểm",
+  "hook": "2 bài hay rớt nhất sa hình hạng B: đề-pa và ghép ngang",
+  "scenes": [
+    {
+      "shot": "road",
+      "narration": "Hai bài sa hình hạng B các bạn hay rớt nhất: đề-pa và ghép ngang. Thầy chỉ mẹo qua bài không mất điểm.",
+      "visual": "Xe tập lái chạy về phía camera, chữ hook to ở trên",
+      "duration_s": 6,
+      "items": [
+        {"type": "heading", "text": "2 BÀI HAY RỚT NHẤT SA HÌNH HẠNG B"},
+        {"type": "pill", "text": "ĐỀ-PA & GHÉP NGANG", "at": "đề"},
+        {"type": "chip", "text": "Thầy chỉ mẹo qua bài không mất điểm", "at": "thầy"}
+      ]
+    },
+    {
+      "shot": "depa",
+      "narration": "Bài ba, dừng và khởi hành ngang dốc. Dừng quá vạch, tụt dốc quá năm mươi phân, hay quá ba mươi giây chưa qua vạch là trượt. Dừng cách vạch quá năm mươi phân thì bị trừ năm điểm.",
+      "visual": "Xe leo dốc đề-pa, dừng ở vạch; bốn lỗi hiện lần lượt",
+      "duration_s": 11,
+      "items": [
+        {"type": "heading", "text": "BÀI 3: ĐỀ-PA"},
+        {"type": "card", "text": "Dừng quá vạch", "tag": "TRƯỢT", "at": "vạch"},
+        {"type": "card", "text": "Tụt dốc quá 50 cm", "tag": "TRƯỢT", "at": "tụt"},
+        {"type": "card", "text": "Quá 30 giây chưa qua vạch", "tag": "TRƯỢT", "at": "giây"},
+        {"type": "card", "text": "Dừng cách vạch quá 50 cm", "tag": "−5 ĐIỂM", "at": "cách"}
+      ]
+    },
+    {
+      "shot": "depa",
+      "narration": "Mẹo của thầy: dừng sát vạch, kéo phanh tay. Nhả côn tới điểm bám, giữ ga đều. Rồi hạ phanh tay, lên dốc nhẹ nhàng.",
+      "visual": "Camera đi tiếp theo xe, xe khởi hành qua đỉnh dốc; ba bước hiện khi giọng đọc tới",
+      "duration_s": 8,
+      "items": [
+        {"type": "heading", "text": "MẸO ĐỀ-PA"},
+        {"type": "step", "text": "Dừng sát vạch, kéo phanh tay", "at": "sát"},
+        {"type": "step", "text": "Nhả côn tới điểm bám, giữ ga đều", "at": "nhả"},
+        {"type": "step", "text": "Hạ phanh tay, lên dốc nhẹ nhàng", "at": "hạ"}
+      ]
+    },
+    {
+      "shot": "parking",
+      "narration": "Bài tám, ghép xe ngang vào nơi đỗ. Bánh xe đè vạch bị trừ năm điểm mỗi lần, quá hai phút cũng bị trừ. Còn thân xe nằm ngoài ô là trượt.",
+      "visual": "Nhìn từ trên xuống bãi ghép ngang; ba lỗi hiện lần lượt",
+      "duration_s": 10,
+      "items": [
+        {"type": "heading", "text": "BÀI 8: GHÉP NGANG"},
+        {"type": "card", "text": "Bánh xe đè vạch", "tag": "−5 / LẦN", "at": "bánh"},
+        {"type": "card", "text": "Quá 2 phút", "tag": "−5 ĐIỂM", "at": "phút"},
+        {"type": "card", "text": "Kết thúc còn thân xe ngoài ô", "tag": "TRƯỢT", "at": "thân"}
+      ]
+    },
+    {
+      "shot": "parking",
+      "narration": "Chỉnh gương chúc xuống cho thấy vạch. Lùi thật chậm, nhìn đủ hai gương. Sắp đè vạch thì dừng, tiến lên nắn lại.",
+      "visual": "Xe lùi vào ô, camera vẫn trên cao; ba bước hiện khi giọng đọc tới",
+      "duration_s": 8,
+      "items": [
+        {"type": "heading", "text": "MẸO GHÉP NGANG"},
+        {"type": "step", "text": "Chỉnh gương chúc xuống thấy vạch", "at": "chỉnh"},
+        {"type": "step", "text": "Lùi thật chậm, nhìn đủ 2 gương", "at": "lùi"},
+        {"type": "step", "text": "Sắp đè vạch: dừng, tiến lên nắn lại", "at": "sắp"}
+      ]
+    },
+    {
+      "shot": "intro",
+      "narration": "Mà mốc căn mỗi xe mỗi khác, nên các bạn phải tập trên xe chip trước ngày thi.",
+      "visual": "Camera bay lên toàn cảnh sân tập",
+      "duration_s": 5,
+      "items": [
+        {"type": "heading", "text": "MỐC CĂN MỖI XE MỖI KHÁC"},
+        {"type": "pill", "text": "Phải tập trên *XE CHIP* trước ngày thi", "at": "tập"}
+      ]
+    },
+    {
+      "shot": "school",
+      "narration": "Khóa khai giảng hai mươi tháng mười hai. Đóng trước hai triệu, tặng ngay một giờ tập xe chip và khám sức khỏe miễn phí. Áp dụng riêng hạng B và C1, đến hết hai mươi tám tháng mười hai.",
+      "visual": "Bảng hiệu trường; ưu đãi hiện từng dòng",
+      "duration_s": 11,
+      "items": [
+        {"type": "heading", "text": "KHÓA KHAI GIẢNG 20/12"},
+        {"type": "pill", "text": "ĐÓNG TRƯỚC 2 TRIỆU", "at": "đóng"},
+        {"type": "card", "text": "Tặng 1 giờ tập *xe chip*", "at": "tặng"},
+        {"type": "card", "text": "Khám sức khỏe miễn phí", "at": "khám"},
+        {"type": "chip", "text": "Áp dụng riêng hạng B, C1 · đến hết 28/12", "at": "áp"}
+      ]
+    },
+    {
+      "shot": "school",
+      "narration": "Muốn thầy kèm hai bài này, nhắn Zalo cho thầy theo số này nhé. Nhớ lưu video lại để tập theo.",
+      "visual": "Bảng hiệu trường có hotline, ô Zalo đỏ",
+      "duration_s": 6,
+      "items": [
+        {"type": "heading", "text": "Muốn thầy kèm 2 bài này?"},
+        {"type": "big", "text": "0888 212 488", "at": "nhắn"},
+        {"type": "chip", "text": "Lưu video để tập theo nha!", "at": "lưu"}
+      ]
+    }
+  ],
+  "caption": "2 bài sa hình hạng B hay rớt nhất: đề-pa và ghép ngang. Lưu lại để tập theo nha!\nKhóa khai giảng 20/12 – đóng trước 2 triệu tặng 1 giờ tập xe chip + khám sức khỏe (B, C1, đến hết 28/12).\nHotline/Zalo: 0888 212 488",
+  "hashtags": ["#sahinh", "#depa", "#ghepngang", "#hocbanglaixe", "#truonglaiankhang", "#tanuyen"],
+  "aspect_ratio": "9:16"
+}

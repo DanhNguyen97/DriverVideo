@@ -1,0 +1,219 @@
+{
+  "title": "Đề-pa tụt dốc? Sai thứ tự này · mẹo ghép ngang",
+  "hook": "Đề-pa mà hạ phanh tay trước khi nhả côn là tụt dốc liền.",
+  "scenes": [
+    {
+      "shot": "depa",
+      "narration": "Đề-pa mà hạ phanh tay trước khi nhả côn là tụt dốc liền.",
+      "visual": "Mở ngay trên dốc đề-pa, xe đang dừng ở vạch",
+      "duration_s": 4.4,
+      "items": [
+        {
+          "type": "heading",
+          "text": "ĐỀ-PA HAY BỊ TỤT DỐC?"
+        },
+        {
+          "type": "pill",
+          "text": "SAI THỨ TỰ NÀY",
+          "at": "hạ"
+        }
+      ]
+    },
+    {
+      "shot": "depa",
+      "narration": "Bài ba, đề-pa. Dừng quá vạch, tụt dốc quá năm mươi phân, hay quá ba mươi giây chưa qua vạch là trượt.",
+      "visual": "Xe leo dốc, dừng ở vạch; lỗi hiện lần lượt",
+      "duration_s": 6.9,
+      "items": [
+        {
+          "type": "heading",
+          "text": "BÀI 3: ĐỀ-PA"
+        },
+        {
+          "type": "card",
+          "text": "Dừng quá vạch",
+          "tag": "TRƯỢT",
+          "at": "quá"
+        },
+        {
+          "type": "card",
+          "text": "Tụt dốc quá 50 cm",
+          "tag": "TRƯỢT",
+          "at": "tụt"
+        },
+        {
+          "type": "card",
+          "text": "Quá 30 giây chưa qua vạch",
+          "tag": "TRƯỢT",
+          "at": "giây"
+        }
+      ]
+    },
+    {
+      "shot": "depa",
+      "narration": "Đúng thứ tự là: dừng sát vạch, kéo phanh tay. Nhả côn tới điểm bám, giữ ga đều. Rồi mới hạ phanh tay, lên dốc.",
+      "visual": "Camera đi tiếp theo xe, xe qua đỉnh dốc",
+      "duration_s": 7.7,
+      "items": [
+        {
+          "type": "heading",
+          "text": "ĐÚNG THỨ TỰ"
+        },
+        {
+          "type": "step",
+          "text": "Dừng sát vạch, kéo phanh tay",
+          "at": "sát"
+        },
+        {
+          "type": "step",
+          "text": "Nhả côn tới *điểm bám*, giữ ga đều",
+          "at": "nhả"
+        },
+        {
+          "type": "step",
+          "text": "Rồi mới hạ phanh tay, lên dốc",
+          "at": "mới"
+        }
+      ]
+    },
+    {
+      "shot": "parking",
+      "narration": "Còn ghép ngang: bánh xe đè vạch trừ năm điểm mỗi lần, quá hai phút cũng trừ, thân xe nằm ngoài ô là trượt.",
+      "visual": "Nhìn từ trên xuống bãi ghép ngang",
+      "duration_s": 7.5,
+      "items": [
+        {
+          "type": "heading",
+          "text": "BÀI 8: GHÉP NGANG"
+        },
+        {
+          "type": "card",
+          "text": "Bánh xe đè vạch",
+          "tag": "−5 / LẦN",
+          "at": "bánh"
+        },
+        {
+          "type": "card",
+          "text": "Quá 2 phút",
+          "tag": "−5 ĐIỂM",
+          "at": "phút"
+        },
+        {
+          "type": "card",
+          "text": "Kết thúc còn thân xe ngoài ô",
+          "tag": "TRƯỢT",
+          "at": "thân"
+        }
+      ]
+    },
+    {
+      "shot": "parking",
+      "narration": "Mẹo của thầy: chỉnh gương chúc xuống cho thấy vạch. Lùi thật chậm, nhìn đủ hai gương. Sắp đè vạch thì dừng, tiến lên nắn lại.",
+      "visual": "Xe lùi vào ô, camera vẫn trên cao",
+      "duration_s": 8.0,
+      "items": [
+        {
+          "type": "heading",
+          "text": "MẸO GHÉP NGANG"
+        },
+        {
+          "type": "step",
+          "text": "Chỉnh gương chúc xuống thấy vạch",
+          "at": "chỉnh"
+        },
+        {
+          "type": "step",
+          "text": "Lùi thật chậm, nhìn đủ 2 gương",
+          "at": "lùi"
+        },
+        {
+          "type": "step",
+          "text": "Sắp đè vạch: dừng, tiến lên nắn lại",
+          "at": "sắp"
+        }
+      ]
+    },
+    {
+      "shot": "intro",
+      "narration": "Mà mốc căn mỗi xe mỗi khác, nên phải tập trên đúng xe chip trước ngày thi.",
+      "visual": "Camera bay lên toàn cảnh sân tập",
+      "duration_s": 5.5,
+      "items": [
+        {
+          "type": "heading",
+          "text": "MỐC CĂN MỖI XE MỖI KHÁC"
+        },
+        {
+          "type": "pill",
+          "text": "Tập trên đúng *XE CHIP* trước ngày thi",
+          "at": "tập"
+        }
+      ]
+    },
+    {
+      "shot": "school",
+      "narration": "Lớp khai giảng hai mươi tháng mười hai, đóng trước hai triệu được tặng một giờ tập xe chip và khám sức khỏe. Riêng B và C1, tới hai mươi tám tháng mười hai.",
+      "visual": "Bảng hiệu trường; ưu đãi hiện từng dòng",
+      "duration_s": 10.2,
+      "items": [
+        {
+          "type": "heading",
+          "text": "KHAI GIẢNG 20/12"
+        },
+        {
+          "type": "pill",
+          "text": "ĐÓNG TRƯỚC 2 TRIỆU",
+          "at": "đóng"
+        },
+        {
+          "type": "card",
+          "text": "Tặng 1 giờ tập *xe chip*",
+          "at": "tặng"
+        },
+        {
+          "type": "card",
+          "text": "Khám sức khỏe miễn phí",
+          "at": "khám"
+        },
+        {
+          "type": "chip",
+          "text": "Riêng hạng B, C1 · đến hết 28/12",
+          "at": "riêng"
+        }
+      ]
+    },
+    {
+      "shot": "depa",
+      "narration": "Cần thầy kèm thì nhắn Zalo số này. Lưu lại tập theo, và nhớ: nhả côn tới điểm bám rồi mới hạ phanh tay.",
+      "visual": "Quay lại dốc đề-pa (khớp khung mở đầu để video lặp liền mạch), ô Zalo đỏ",
+      "duration_s": 7.5,
+      "items": [
+        {
+          "type": "heading",
+          "text": "Muốn thầy kèm 2 bài này?"
+        },
+        {
+          "type": "big",
+          "text": "0888 212 488",
+          "at": "nhắn"
+        },
+        {
+          "type": "chip",
+          "text": "Nhớ: CÔN TỚI ĐIỂM BÁM → RỒI MỚI HẠ PHANH TAY",
+          "at": "nhớ"
+        }
+      ]
+    }
+  ],
+  "caption": "Đề-pa hay tụt dốc vì sai thứ tự: nhả côn tới điểm bám rồi mới hạ phanh tay. Kèm mẹo ghép ngang không đè vạch, sa hình hạng B.\nBạn sợ bài nào hơn, đề-pa hay ghép ngang? Comment cho thầy nha.\nKhai giảng 20/12, đóng trước 2 triệu tặng 1 giờ tập xe chip + khám sức khỏe (B, C1, đến hết 28/12).\nHotline/Zalo: 0888 212 488",
+  "hashtags": [
+    "#depa",
+    "#ghepngang",
+    "#sahinhhangb",
+    "#thibanglaixe",
+    "#hoclaixeoto",
+    "#truonglaiankhang",
+    "#tanuyen"
+  ],
+  "aspect_ratio": "9:16"
+}

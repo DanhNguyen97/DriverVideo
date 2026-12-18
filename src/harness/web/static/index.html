@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo video</title>
+<style>
+  @font-face { font-family: "Be Vietnam Pro"; font-weight: 700; font-display: swap; src: url("/static/fonts/BeVietnamPro-700.woff2") format("woff2"); }
+  @font-face { font-family: "Be Vietnam Pro"; font-weight: 800; font-display: swap; src: url("/static/fonts/BeVietnamPro-800.woff2") format("woff2"); }
+
+  :root {
+    /* brand */
+    --green: #1B7A3A; --green-dark: #0F4D25; --green-deep: #0A3519; --lime: #A3E635; --lime-soft: #ECFCCB;
+    /* semantic */
+    --bg: #F3F7F4; --card: #FFFFFF; --fg: #13201A; --muted: #52645A; --line: #DCE5DF;
+    --ok-bg: #E3F4E8; --ok-fg: #0F4D25; --warn-bg: #FFF4D6; --warn-fg: #7A4F00; --err-bg: #FDECEA; --err-fg: #A11B12;
+    --ring: #1B7A3A; --radius: 16px; --shadow: 0 1px 2px rgba(15,77,37,.06), 0 8px 24px rgba(15,77,37,.08);
+    --ease-out: cubic-bezier(.22,1,.36,1);
+    --font-head: "Be Vietnam Pro", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); }
+  h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0; }
+  button, input, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  svg.i { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- header + hero ---------- */
+  .hero { position: relative; overflow: hidden; color: #fff;
+    background: radial-gradient(1200px 400px at 85% -10%, rgba(163,230,53,.28), transparent 60%),
+                linear-gradient(135deg, var(--green-deep), var(--green-dark) 45%, var(--green)); }
+  .road { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; opacity: .55;
+    background: repeating-linear-gradient(90deg, var(--lime) 0 48px, transparent 48px 96px); animation: drive 2.4s linear infinite; }
+  @keyframes drive { to { background-position: -96px 0; } }
+  .topbar { max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; position: relative; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+  .brand img { width: 44px; height: 44px; border-radius: 12px; background: #fff; object-fit: contain; padding: 3px; }
+  .brand .mark { width: 44px; height: 44px; border-radius: 12px; background: var(--lime); color: var(--green-deep); display: grid; place-items: center; }
+  .brand b { font-family: var(--font-head); font-size: 18px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 14px;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(163,230,53,.25); }
+  .chip.off .dot { background: #FBBF24; box-shadow: 0 0 0 3px rgba(251,191,36,.25); }
+  .hero-body { max-width: 1180px; margin: 0 auto; padding: 18px 24px 56px; position: relative; }
+  .hero h1 { font-size: clamp(28px, 4.2vw, 44px); font-weight: 800; max-width: 760px; text-wrap: balance; }
+  .hero h1 em { font-style: normal; color: var(--lime); }
+  .hero p { margin: 10px 0 0; max-width: 620px; color: rgba(255,255,255,.85); font-size: 17px; }
+
+  /* ---------- mode picker ---------- */
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+  .mode { position: relative; text-align: left; cursor: pointer; padding: 18px; border-radius: var(--radius); min-height: 44px;
+    background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.2); color: #fff;
+    transition: transform .2s var(--ease-out), background .2s, border-color .2s; }
+  .mode:hover { background: rgba(255,255,255,.14); transform: translateY(-2px); }
+  .mode[aria-checked="true"] { background: #fff; color: var(--fg); border-color: var(--lime); box-shadow: 0 0 0 4px rgba(163,230,53,.35), var(--shadow); }
+  .mode .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(163,230,53,.18); color: var(--lime); margin-bottom: 12px; }
+  .mode[aria-checked="true"] .ic { background: var(--lime-soft); color: var(--green); }
+  .mode b { font-family: var(--font-head); font-size: 17px; display: block; }
+  .mode span { font-size: 14px; opacity: .8; }
+  .mode .tag { position: absolute; top: 14px; right: 14px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #FBBF24; color: #3D2800; opacity: 1; }
+
+  /* ---------- layout ---------- */
+  main { max-width: 1180px; margin: -28px auto 0; padding: 0 24px 64px; position: relative; display: grid; gap: 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+  .section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .section-title h2 { font-size: 20px; }
+  .count { font-size: 13px; font-weight: 600; background: var(--lime-soft); color: var(--green-dark); padding: 2px 9px; border-radius: 999px; }
+
+  /* ---------- forms ---------- */
+  .panel[hidden] { display: none; }
+  .panel { animation: rise .35s var(--ease-out); }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  .field { margin-bottom: 16px; }
+  .lbl { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .help { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  input[type=text], textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #FBFDFB;
+    transition: border-color .15s, box-shadow .15s; min-height: 48px; }
+  input[type=text]:focus, textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px rgba(27,122,58,.15); background: #fff; }
+  textarea { min-height: 200px; resize: vertical; line-height: 1.7; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .switch { display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 44px; font-size: 15px; }
+  .switch input { width: 20px; height: 20px; accent-color: var(--green); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { position: relative; }
+  .pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .pill span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line); font-size: 14px; font-weight: 600; transition: all .15s; }
+  .pill input:checked + span { background: var(--green); border-color: var(--green); color: #fff; }
+  .pill input:focus-visible + span { outline: 3px solid var(--ring); outline-offset: 2px; }
+  .actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 12px; border: none; cursor: pointer;
+    font-family: var(--font-head); font-weight: 700; font-size: 16px; transition: transform .15s var(--ease-out), box-shadow .15s, background .15s; }
+  .btn-primary { background: var(--green); color: #fff; box-shadow: 0 6px 16px rgba(27,122,58,.28); }
+  .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(1px) scale(.98); }
+  .btn[disabled] { opacity: .6; cursor: progress; transform: none; }
+  .btn-ghost { background: #fff; border: 1.5px solid var(--line); color: var(--fg); min-height: 40px; padding: 0 14px; font-size: 14px; }
+  .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+  .spin { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: rot .8s linear infinite; }
+  @keyframes rot { to { transform: rotate(360deg); } }
+  .note { display: flex; gap: 10px; padding: 12px 14px; border-radius: 12px; font-size: 15px; margin-bottom: 16px; }
+  .note.warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .field-error { color: var(--err-fg); font-size: 14px; margin-top: 8px; display: flex; gap: 6px; white-space: pre-wrap; }
+
+  /* drop zone */
+  .drop { display: block; border: 2px dashed #A9C4B2; border-radius: var(--radius); padding: 28px; text-align: center; cursor: pointer; background: #F8FCF9; transition: all .2s; }
+  .drop:hover, .drop.over { border-color: var(--green); background: var(--lime-soft); }
+  .drop .ic { width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 14px; background: var(--lime-soft); color: var(--green); display: grid; place-items: center; }
+  .drop b { display: block; font-family: var(--font-head); }
+  .drop .help { display: block; }
+  .bar { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 12px; }
+  .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--lime)); transition: width .2s; }
+
+  /* ---------- phone preview ---------- */
+  .phone { position: sticky; top: 20px; }
+  .phone-frame { aspect-ratio: 9 / 16; border-radius: 34px; padding: 10px; background: #0B1410; box-shadow: 0 24px 48px rgba(10,53,25,.28); }
+  .screen { height: 100%; border-radius: 26px; overflow: hidden; position: relative; display: flex; flex-direction: column;
+    background: linear-gradient(160deg, #3B1A5A, #1E3A5F 60%, #0F4D25); color: #fff; }
+  .screen .prog { height: 4px; background: rgba(255,255,255,.2); margin: 14px 14px 0; border-radius: 4px; overflow: hidden; }
+  .screen .prog i { display: block; height: 100%; width: 35%; background: #FACC15; animation: prog 6s linear infinite; }
+  @keyframes prog { from { width: 0; } to { width: 100%; } }
+  .screen .tag { margin: 10px 14px 0; align-self: flex-start; font-size: 11px; font-weight: 700; background: rgba(0,0,0,.35); padding: 3px 9px; border-radius: 999px; }
+  .screen .title { flex: 1; display: grid; place-items: center; padding: 16px; text-align: center; font-family: var(--font-head); font-weight: 800; font-size: 22px; line-height: 1.25; text-wrap: balance; }
+  .screen .cap { padding: 0 14px 22px; text-align: center; font-family: var(--font-head); font-weight: 800; font-size: 16px; }
+  .screen .cap mark { background: none; color: #FACC15; }
+  .screen video { width: 100%; height: 100%; object-fit: cover; }
+  .scenes { margin-top: 16px; display: grid; gap: 6px; max-height: 260px; overflow: auto; }
+  .scene { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; font-size: 14px; padding: 8px 10px; border-radius: 10px; background: #F4F8F5; animation: rise .3s var(--ease-out) both; }
+  .scene b { width: 24px; height: 24px; border-radius: 7px; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 12px; }
+  .scene span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .scene small { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .scene.cta b { background: var(--lime); color: var(--green-deep); }
+  .scene select { grid-column: 2 / 4; min-height: 36px; font: inherit; font-size: 13px; padding: 4px 8px; border-radius: 8px; border: 1.5px solid var(--line); background: #fff; color: var(--fg); }
+  .scene select:focus-visible { outline: 3px solid var(--lime); outline-offset: 1px; }
+  .screen.ak3d { background: linear-gradient(180deg, #9cc7e8 0 26%, #7fa955 26% 100%); }
+  .screen.ak3d .title { flex: 0; margin: 18px 14px 0; padding: 10px 12px; background: var(--green); border: 2px solid #fff; border-radius: 12px; font-size: 18px; }
+  .screen.ak3d .cap, .screen.ak3d .prog { visibility: hidden; }
+  .screen.ak3d::after { content: ""; flex: 1; }
+  .total { display: flex; justify-content: space-between; margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .total b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  .steps-ill { display: grid; gap: 10px; margin-top: 16px; }
+  .steps-ill div { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+  .steps-ill i { width: 28px; height: 28px; border-radius: 8px; background: var(--lime-soft); color: var(--green); display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 13px; }
+
+  /* ---------- approvals ---------- */
+  .approval { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 16px; border-radius: 12px; background: var(--warn-bg); border: 1px solid #F1D58A; animation: rise .3s var(--ease-out) both; }
+  .approval + .approval { margin-top: 10px; }
+  .approval pre { margin: 6px 0 0; white-space: pre-wrap; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 140px; overflow: auto; }
+  .approval .btns { display: flex; gap: 8px; align-items: start; }
+
+  /* ---------- video grid ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+  .vcard { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; display: flex; flex-direction: column;
+    transition: transform .2s var(--ease-out), box-shadow .2s; animation: pop .4s var(--ease-out) both; }
+  .vcard:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(12px); } }
+  .thumb { aspect-ratio: 9 / 16; background: #0B1410; position: relative; display: grid; place-items: center; overflow: hidden; }
+  .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb .play { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 14%; background: linear-gradient(transparent 55%, rgba(0,0,0,.55)); border: none; cursor: pointer; color: #fff; }
+  .thumb .play span { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--green); display: grid; place-items: center; transition: transform .2s var(--ease-out); }
+  .thumb .play:hover span { transform: scale(1.08); }
+  .thumb.working { background: linear-gradient(160deg, #18452B, #0B1410); color: #fff; text-align: center; padding: 16px; }
+  .thumb.working::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.08) 50%, transparent 70%); animation: shimmer 1.8s infinite; }
+  @keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  .thumb.failed { background: #2A1212; color: #FFD9D4; padding: 16px; text-align: center; font-size: 13px; }
+  .vbody { padding: 12px 14px 14px; display: grid; gap: 8px; flex: 1; align-content: start; }
+  .vbody h3 { font-size: 15px; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .vact { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .badge.ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .badge.wait { background: var(--warn-bg); color: var(--warn-fg); }
+  .badge.err { background: var(--err-bg); color: var(--err-fg); }
+  .badge.idle { background: #EEF2EF; color: var(--muted); }
+  .badge .pulse { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  .empty { text-align: center; padding: 36px 16px; color: var(--muted); }
+  .empty .ic { width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 16px; background: var(--lime-soft); color: var(--green); display: grid; place-items: center; }
+
+  /* ---------- lists ---------- */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .list { display: grid; gap: 10px; }
+  .item { padding: 12px 14px; border-radius: 12px; background: #F7FAF8; border: 1px solid var(--line); font-size: 14px; }
+  .item .top { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+  .item p { margin: 6px 0 0; color: var(--muted); white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .stepline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+  /* ---------- toast + modal ---------- */
+  .toasts { position: fixed; right: 20px; bottom: 20px; display: grid; gap: 10px; z-index: 50; max-width: min(380px, calc(100vw - 40px)); }
+  .toast { display: flex; gap: 10px; align-items: start; padding: 14px 16px; border-radius: 14px; background: var(--green-deep); color: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.25); animation: toast .35s var(--ease-out) both; }
+  .toast.err { background: #7F1D1D; }
+  @keyframes toast { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+  dialog { border: none; border-radius: 22px; padding: 0; background: #0B1410; max-width: min(420px, 92vw); }
+  dialog::backdrop { background: rgba(5,20,10,.7); backdrop-filter: blur(4px); }
+  dialog video { display: block; width: 100%; max-height: 82vh; }
+  dialog#review { background: #fff; max-width: min(1180px, 96vw); width: 96vw; max-height: 94vh; }
+  #review .rv-head { position: sticky; top: 0; background: #fff; padding: 18px 70px 12px 22px; border-bottom: 1px solid var(--line); z-index: 1; }
+  #review .rv-head h2 { margin: 0 0 4px; font-size: 20px; }
+  #review .rv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(560px, 100%), 1fr)); gap: 16px; padding: 18px 22px; }
+  #review figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 150px 1fr; }
+  #review figure.dropped { opacity: .45; }
+  #review figure img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: #0B1410; }
+  #review figcaption { padding: 10px 12px 12px; font-size: 13px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  #review figcaption .rv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  #review figcaption b { font-size: 13px; color: var(--green); }
+  #review .rv-lbl { font-size: 12px; font-weight: 700; color: var(--muted, #556); margin-bottom: -4px; }
+  #review textarea { width: 100%; min-height: 64px; font: inherit; font-size: 13px; padding: 8px; border: 1.5px solid var(--line); border-radius: 10px; resize: vertical; }
+  #review .rv-item { display: grid; grid-template-columns: 112px 1fr 84px 32px; gap: 6px; }
+  #review .rv-item input, #review select { min-height: 34px; font-size: 13px; padding: 0 8px; border: 1.5px solid var(--line); border-radius: 8px; width: 100%; min-width: 0; }
+  #review .rv-x { border: none; background: transparent; cursor: pointer; color: #a33; font-size: 18px; border-radius: 8px; }
+  #review .rv-x:hover { background: #fbeaea; }
+  #review .rv-add { align-self: flex-start; border: 1.5px dashed var(--line); background: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 12px; }
+  #review .rv-new { aspect-ratio: 9 / 16; display: grid; place-content: center; text-align: center; background: repeating-linear-gradient(135deg, #F0F7F2 0 12px, #E3F0E7 12px 24px); color: var(--green); font-weight: 800; font-size: 15px; line-height: 1.4; }
+  #review .rv-new span { font-weight: 500; font-size: 12px; color: #4b6355; }
+  #review .rv-tools { display: flex; gap: 4px; align-items: center; }
+  #review .rv-mv { width: 30px; height: 30px; border: 1.5px solid var(--line); background: #fff; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  #review .rv-mv:hover { border-color: var(--green); color: var(--green); }
+  #review .rv-addscene { margin-top: 4px; border-color: #9cc9aa; color: var(--green); font-weight: 700; }
+  #review .rv-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  #review .rv-row select { flex: 1; }
+  #review figure textarea:focus, #review figure input:focus, #review figure select:focus { outline: 2px solid var(--green); outline-offset: 0; }
+  @media (max-width: 560px) { #review figure { grid-template-columns: 1fr; } #review figure img { max-height: 300px; object-fit: contain; } }
+  #review .rv-foot { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 14px 22px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  #review .close { background: rgba(0,0,0,.08); color: var(--fg); }
+  dialog .close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(0,0,0,.55); color: #fff; cursor: pointer; display: grid; place-items: center; z-index: 2; }
+
+  @media (max-width: 900px) {
+    .work { grid-template-columns: 1fr; }
+    .phone { position: static; max-width: 240px; margin: 0 auto; width: 100%; }
+    .cols { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .modes { grid-template-columns: 1fr; gap: 10px; }
+    .mode { display: grid; grid-template-columns: 42px 1fr; column-gap: 14px; align-items: center; padding: 14px; }
+    .mode .ic { margin: 0; grid-row: span 2; }
+    .two { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .hero-body { padding-bottom: 48px; }
+    .topbar .chip.hide-sm { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.5"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="topbar">
+    <div class="brand"><span id="logo"></span><b id="brand-name">Tạo video</b></div>
+    <span class="chip hide-sm" id="chip-hotline" hidden><svg class="i" style="width:16px;height:16px"><use href="#i-phone"/></svg><span></span></span>
+    <span class="chip" id="chip-ai"><span class="dot"></span><span>Đang kiểm tra…</span></span>
+  </div>
+  <div class="hero-body">
+    <h1>Làm video TikTok cho trường <em>trong vài phút</em></h1>
+    <p>Dán kịch bản, giao chủ đề cho AI, hoặc tải lên video có sẵn. Video dựng xong hiện ngay bên dưới.</p>
+    <div class="modes" role="radiogroup" aria-label="Cách tạo video">
+      <button class="mode" role="radio" aria-checked="true" data-mode="script">
+        <div class="ic"><svg class="i"><use href="#i-text"/></svg></div>
+        <b>Từ kịch bản</b><span>Mỗi dòng là một cảnh</span>
+      </button>
+      <button class="mode" role="radio" aria-checked="false" data-mode="brief">
+        <div class="ic"><svg class="i"><use href="#i-spark"/></svg></div>
+        <b>Từ chủ đề</b><span>AI nghiên cứu và viết kịch bản</span>
+        <em class="tag" id="ai-tag" hidden>Cần API key</em>
+      </button>
+      <button class="mode" role="radio" aria-checked="false" data-mode="upload">
+        <div class="ic"><svg class="i"><use href="#i-upload"/></svg></div>
+        <b>Tải video lên</b><span>Dùng video có sẵn để đăng</span>
+      </button>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="card work" aria-label="Tạo video">
+    <div>
+      <!-- script -->
+      <form class="panel" id="p-script" novalidate>
+        <div class="field">
+          <label class="lbl" for="s-text">Kịch bản</label>
+          <textarea id="s-text" aria-describedby="s-help s-err" placeholder="Đề-pa mà cứ tụt dốc? Thầy chỉ cách này nè.&#10;Bước một: dừng xe sát vạch, kéo phanh tay.&#10;Bước hai: nhả côn từ từ tới khi xe rung nhẹ.&#10;Bước ba: hạ phanh tay, nhấn ga nhẹ là xe đi."></textarea>
+          <div class="help" id="s-help">Mỗi dòng là một cảnh, viết đúng câu giọng đọc sẽ nói. Dòng dài hơn 16 từ được tự tách thành nhiều cảnh (ở dấu chấm, gạch ngang, &amp;, +, dấu phẩy). Dòng đầu là câu mở, giữ người xem lại.</div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label class="lbl" for="s-title">Tiêu đề</label>
+            <input type="text" id="s-title" maxlength="120" aria-describedby="s-title-help">
+            <div class="help" id="s-title-help">Để trống thì lấy câu đầu.</div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="s-caption">Caption đăng kèm</label>
+            <input type="text" id="s-caption" maxlength="2000" aria-describedby="s-cap-help">
+            <div class="help" id="s-cap-help">Không bắt buộc.</div>
+          </div>
+        </div>
+        <p class="help" id="s-style">Kiểu video: <b>Chữ động</b> (nền màu, phụ đề từng chữ).</p>
+        <label class="switch" id="cta-row"><input type="checkbox" id="s-cta" checked> Tự thêm cảnh cuối có hotline</label>
+        <div class="field-error" id="s-err" role="alert" hidden></div>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" data-act="render" id="s-main"><svg class="i"><use href="#i-film"/></svg><span>Tạo video</span></button>
+          <button class="btn btn-ghost" type="submit" data-act="render" id="s-direct" hidden>Tạo video luôn</button>
+          <span class="help" style="margin:0" id="s-eta">Dựng mất khoảng 2–4 phút.</span>
+        </div>
+      </form>
+
+      <!-- brief -->
+      <form class="panel" id="p-brief" novalidate hidden>
+        <div class="note warn" id="no-key" hidden><svg class="i"><use href="#i-alert"/></svg>
+          <div>Chưa có <b>ANTHROPIC_API_KEY</b> trong <code>harness/.env</code> nên AI chưa chạy được. Trong lúc chờ, bạn dùng “Từ kịch bản”.</div></div>
+        <div class="field">
+          <label class="lbl" for="b-brief">Chủ đề / yêu cầu</label>
+          <textarea id="b-brief" style="min-height:130px" aria-describedby="b-err" placeholder="Video 40 giây: 3 lỗi hay mất điểm ở bài ghép ngang, cho người mới học hạng B."></textarea>
+        </div>
+        <div class="field">
+          <label class="lbl" for="b-aud">Người xem</label>
+          <input type="text" id="b-aud" value="công nhân khu công nghiệp muốn học lái xe">
+        </div>
+        <fieldset class="field" style="border:0;padding:0;margin:0 0 16px">
+          <legend class="lbl">Soạn bài đăng cho</legend>
+          <div class="pills" id="b-platforms"></div>
+        </fieldset>
+        <div class="field-error" id="b-err" role="alert" hidden></div>
+        <div class="actions"><button class="btn btn-primary" type="submit"><svg class="i"><use href="#i-spark"/></svg><span>Giao cho AI</span></button></div>
+      </form>
+
+      <!-- upload -->
+      <form class="panel" id="p-upload" novalidate hidden>
+        <div class="field">
+          <span class="lbl" id="u-lbl">File video</span>
+          <label class="drop" id="drop" for="u-file">
+            <div class="ic"><svg class="i" style="width:26px;height:26px"><use href="#i-upload"/></svg></div>
+            <b id="drop-title">Kéo video vào đây, hoặc bấm để chọn</b>
+            <span class="help" id="drop-sub">mp4, mov, webm, mkv, m4v · tối đa 1 GB</span>
+            <input type="file" id="u-file" accept="video/*" class="sr-only" aria-labelledby="u-lbl">
+          </label>
+          <div class="bar" id="u-bar" hidden><i></i></div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="u-note">Ghi chú</label>
+          <input type="text" id="u-note" maxlength="500" aria-describedby="u-note-help">
+          <div class="help" id="u-note-help">Video nói về gì, dùng để làm gì.</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="u-posts"> Nhờ AI soạn bài đăng cho video này</label>
+        <fieldset class="field" id="u-plat-wrap" style="border:0;padding:0;margin:4px 0 16px" hidden>
+          <legend class="lbl">Nền tảng</legend>
+          <div class="pills" id="u-platforms"></div>
+        </fieldset>
+        <div class="field-error" id="u-err" role="alert" hidden></div>
+        <div class="actions"><button class="btn btn-primary" type="submit"><svg class="i"><use href="#i-upload"/></svg><span>Tải lên</span></button></div>
+      </form>
+    </div>
+
+    <!-- preview -->
+    <aside class="phone" aria-label="Xem trước">
+      <div class="phone-frame"><div class="screen" id="screen">
+        <div class="prog"><i></i></div>
+        <div class="tag" id="pv-brand">Trường lái</div>
+        <div class="title" id="pv-title">Tiêu đề video</div>
+        <div class="cap" id="pv-cap">câu <mark>đầu</mark> tiên</div>
+      </div></div>
+      <div id="pv-extra"></div>
+    </aside>
+  </section>
+
+  <section class="card" id="approvals-card" hidden aria-labelledby="ap-h">
+    <div class="section-title"><h2 id="ap-h">Chờ bạn duyệt trước khi đăng</h2><span class="count" id="ap-count"></span></div>
+    <div id="approvals"></div>
+  </section>
+
+  <section class="card" aria-labelledby="v-h">
+    <div class="section-title"><h2 id="v-h">Video</h2><span class="count" id="v-count">0</span></div>
+    <div id="videos" aria-live="polite"></div>
+  </section>
+
+  <section class="cols">
+    <div class="card" aria-labelledby="r-h">
+      <div class="section-title"><h2 id="r-h">Yêu cầu giao cho AI</h2></div>
+      <div class="list" id="runs"></div>
+    </div>
+    <div class="card" aria-labelledby="po-h">
+      <div class="section-title"><h2 id="po-h">Bài đăng</h2></div>
+      <div class="list" id="posts"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<dialog id="review" aria-labelledby="rv-title">
+  <button class="close" id="review-close" aria-label="Đóng"><svg class="i"><use href="#i-x"/></svg></button>
+  <div class="rv-head"><h2 id="rv-title">Duyệt cảnh</h2><div class="help" style="margin:0" id="rv-sub"></div></div>
+  <div class="rv-grid" id="rv-grid"></div>
+  <div class="rv-foot">
+    <button class="btn btn-primary" id="rv-render"><svg class="i"><use href="#i-film"/></svg><span>Duyệt, tạo video</span></button>
+    <button class="btn btn-ghost" id="rv-redo">Lưu sửa và dựng lại ảnh</button>
+    <span class="help" style="margin:0" id="rv-dirty">Sửa lời, chữ hay góc quay của cảnh nào thì sửa ngay ở cảnh đó. Bấm ảnh để xem cỡ lớn.</span>
+  </div>
+</dialog>
+<dialog id="player" aria-label="Xem video">
+  <button class="close" id="player-close" aria-label="Đóng"><svg class="i"><use href="#i-x"/></svg></button>
+  <video id="player-video" controls playsinline></video>
+</dialog>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const PLATFORMS = ["tiktok", "facebook", "youtube", "instagram", "x", "threads"];
+const PLATFORM_NAMES = { tiktok: "TikTok", facebook: "Facebook", youtube: "YouTube", instagram: "Instagram", x: "X", threads: "Threads" };
+const STATUS = {
+  previewing: ["Đang dựng ảnh cảnh", "wait", true], preview: ["Chờ duyệt cảnh", "wait"],
+  scripted: ["Chờ dựng", "wait", true], rendering: ["Đang dựng", "wait", true], rendered: ["Xong", "ok"], uploaded: ["Đã tải lên", "ok"],
+  failed: ["Lỗi", "err"], running: ["Đang chạy", "wait", true], succeeded: ["Xong", "ok"], awaiting_approval: ["Chờ duyệt", "wait"],
+  draft: ["Nháp", "idle"], scheduled: ["Đã hẹn giờ", "wait"], published: ["Đã đăng", "ok"], queued: ["Chờ", "idle"], done: ["Xong", "ok"], pending: ["Chờ", "idle"],
+};
+const STEP_NAMES = { research: "Nghiên cứu", script: "Kịch bản", render: "Dựng", publish: "Bài đăng" };
+let STATE = { hotline: "", brand: "", model_ready: false };
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon = (id, size) => `<svg class="i" aria-hidden="true"${size ? ` style="width:${size}px;height:${size}px"` : ""}><use href="#i-${id}"/></svg>`;
+const digits = (s) => String(s).replace(/\D/g, "");
+function badge(s) {
+  const [label, kind, live] = STATUS[s] || [s, "idle"];
+  return `<span class="badge ${kind}">${live ? '<span class="pulse" aria-hidden="true"></span>' : ""}${esc(label)}</span>`;
+}
+function ago(t) {
+  const m = Math.round((Date.now() - new Date(t)) / 60000);
+  if (m < 1) return "vừa xong";
+  if (m < 60) return `${m} phút trước`;
+  if (m < 1440) return `${Math.round(m / 60)} giờ trước`;
+  return new Date(t).toLocaleDateString("vi-VN");
+}
+
+function toast(text, ok = true) {
+  const el = document.createElement("div");
+  el.className = "toast" + (ok ? "" : " err");
+  el.innerHTML = icon(ok ? "check" : "alert") + `<div>${esc(text)}</div>`;
+  $("toasts").append(el);
+  setTimeout(() => el.remove(), ok ? 4500 : 7000);
+}
+function fieldError(id, text) { const el = $(id); el.hidden = !text; el.innerHTML = text ? icon("alert", 16) + `<span>${esc(text)}</span>` : ""; }
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, opts);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const d = data.detail;
+    throw new Error(typeof d === "string" ? d : Array.isArray(d) ? d.map(x => x.msg).join("; ") : `Lỗi ${r.status}`);
+  }
+  return data;
+}
+
+/* ---------- modes ---------- */
+let mode = "script";
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll(".mode").forEach(b => { const on = b.dataset.mode === m; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll(".panel").forEach(p => p.hidden = p.id !== "p-" + m);
+  renderPreview();
+}
+document.querySelectorAll(".mode").forEach(b => {
+  b.onclick = () => setMode(b.dataset.mode);
+  b.onkeydown = (e) => {
+    if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) return;
+    e.preventDefault();
+    const all = [...document.querySelectorAll(".mode")], i = all.indexOf(b);
+    const next = all[(i + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : all.length - 1)) % all.length];
+    setMode(next.dataset.mode); next.focus();
+  };
+});
+
+function pills(id, checked) {
+  $(id).innerHTML = PLATFORMS.map(p => `<label class="pill"><input type="checkbox" value="${p}" ${checked.includes(p) ? "checked" : ""}><span>${PLATFORM_NAMES[p]}</span></label>`).join("");
+}
+const picked = (id) => [...$(id).querySelectorAll("input:checked")].map(i => i.value);
+
+/* ---------- live preview ---------- */
+let planned = null;  // {key, scenes, shots} from /api/videos/plan: the server's own scene split
+function scenesFromText() {
+  if (planned && planned.key === planKey()) return planned.scenes;
+  const lines = $("s-text").value.split("\n").map(s => s.trim()).filter(Boolean);
+  const out = lines.map(l => ({ text: l, sec: Math.min(60, Math.max(2, Math.round((l.split(/\s+/).length / 4 + 0.6) * 10) / 10)) }));
+  if ($("s-cta").checked && STATE.hotline && lines.length && !digits(lines.at(-1)).includes(digits(STATE.hotline)))
+    out.push({ text: `Hotline ${STATE.hotline}`, sec: 4, cta: true });
+  return out;
+}
+let uploadUrl = null;
+let SHOTS = [], autoShots = [], shotPick = [], planTimer = null;
+let STYLE = "tiktok";  // set by the server from the brand module (HARNESS_BRAND_MODULE)
+const style = () => STYLE;
+const planKey = () => `${$("s-cta").checked}|${$("s-text").value}`;
+function planSoon() {
+  clearTimeout(planTimer);
+  if (!$("s-text").value.trim()) { planned = null; return; }
+  planTimer = setTimeout(async () => {
+    const key = planKey();
+    try {
+      const r = await api("/api/videos/plan", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: $("s-text").value, add_cta: $("s-cta").checked }) });
+      if (key !== planKey()) return;  // text changed meanwhile
+      if (!planned || planned.scenes.length !== r.scenes.length) shotPick = [];
+      planned = { key, scenes: r.scenes, shots: r.shots }; autoShots = r.shots; renderPreview();
+    } catch {}
+  }, 450);
+}
+const shotLabel = (id) => SHOTS.find(s => s.id === id)?.label || id;
+function shotSelect(i) {
+  const auto = autoShots[i], pick = shotPick[i] || "";
+  return `<select data-shot="${i}" aria-label="Góc quay 3D cảnh ${i + 1}">
+    <option value="">Tự chọn${auto ? `: ${esc(shotLabel(auto))}` : ""}</option>
+    ${SHOTS.map(s => `<option value="${s.id}" ${pick === s.id ? "selected" : ""}>${esc(s.label)}</option>`).join("")}</select>`;
+}
+function renderPreview() {
+  const screen = $("screen"), extra = $("pv-extra");
+  if (mode === "upload" && uploadUrl) {
+    screen.innerHTML = `<video src="${uploadUrl}" muted loop autoplay playsinline aria-label="Video đã chọn"></video>`;
+    extra.innerHTML = "";
+    return;
+  }
+  if (!screen.querySelector(".title")) {
+    screen.innerHTML = `<div class="prog"><i></i></div><div class="tag" id="pv-brand"></div><div class="title" id="pv-title"></div><div class="cap" id="pv-cap"></div>`;
+  }
+  $("pv-brand").textContent = STATE.brand || "Thương hiệu";
+  const is3d = mode === "script" && style() === "ankhang3d";
+  screen.classList.toggle("ak3d", is3d);
+  if (mode === "script") {
+    const sc = scenesFromText();
+    const first = sc[0]?.text || "Câu mở đầu của video";
+    $("pv-title").textContent = $("s-title").value.trim() || first.slice(0, 60);
+    const words = first.split(/\s+/).slice(0, 4);
+    $("pv-cap").innerHTML = words.map((w, i) => i === Math.min(2, words.length - 1) ? `<mark>${esc(w)}</mark>` : esc(w)).join(" ");
+    const total = sc.reduce((a, s) => a + s.sec, 0);
+    extra.innerHTML = sc.length ? `<div class="scenes">${sc.map((s, i) => `<div class="scene${s.cta ? " cta" : ""}" style="animation-delay:${Math.min(i, 8) * 30}ms">
+        <b>${i + 1}</b><span title="${esc(s.text)}">${esc(s.text)}</span><small>~${s.sec}s</small>${is3d ? shotSelect(i) : ""}</div>`).join("")}</div>
+      <div class="total"><span>${sc.length} cảnh</span><span>Ước tính <b>${Math.round(total)} giây</b></span></div>`
+      : `<p class="help" style="text-align:center">Gõ kịch bản để xem trước từng cảnh.</p>`;
+  } else if (mode === "brief") {
+    $("pv-title").textContent = $("b-brief").value.trim().slice(0, 70) || "AI viết kịch bản cho bạn";
+    $("pv-cap").innerHTML = "đang <mark>nghĩ</mark> ý tưởng";
+    extra.innerHTML = `<div class="steps-ill">${["Nghiên cứu chủ đề", "Viết kịch bản đúng giọng trường", "Dựng video", "Soạn bài đăng, chờ bạn duyệt"].map((t, i) => `<div><i>${i + 1}</i>${t}</div>`).join("")}</div>`;
+  } else {
+    $("pv-title").textContent = "Chọn video để xem trước";
+    $("pv-cap").innerHTML = "";
+    extra.innerHTML = "";
+  }
+}
+["s-text", "s-title", "s-cta", "b-brief"].forEach(id => $(id).addEventListener("input", renderPreview));
+["s-text", "s-cta"].forEach(id => $(id).addEventListener("input", planSoon));
+function applyStyle() {
+  const is3d = style() === "ankhang3d";
+  $("s-style").innerHTML = is3d ? "Kiểu video: <b>An Khang 3D</b> (theo module ankhang). Chọn góc quay cho từng cảnh trong phần xem trước."
+                                : "Kiểu video: <b>Chữ động</b> (nền màu, phụ đề từng chữ).";
+  $("s-eta").textContent = is3d ? "Xem trước: ảnh từng cảnh trong khoảng 1–2 phút. Video 3D: 5–10 phút." : "Dựng mất khoảng 2–4 phút.";
+  $("s-main").dataset.act = is3d ? "preview" : "render";
+  $("s-main").querySelector("span").textContent = is3d ? "Xem trước cảnh" : "Tạo video";
+  $("s-direct").hidden = !is3d;
+  renderPreview(); planSoon();
+}
+$("pv-extra").addEventListener("change", (e) => { const sel = e.target.closest("select[data-shot]"); if (sel) shotPick[+sel.dataset.shot] = sel.value; });
+
+/* ---------- submit helpers ---------- */
+async function busy(form, label, fn) {
+  const btn = form.querySelector(".btn-primary"), span = btn.querySelector("span"), old = span.textContent, ic = btn.querySelector("svg");
+  btn.disabled = true; span.textContent = label; ic.style.display = "none"; btn.insertAdjacentHTML("afterbegin", '<i class="spin" aria-hidden="true"></i>');
+  try { await fn(); } finally { btn.disabled = false; span.textContent = old; ic.style.display = ""; btn.querySelector(".spin")?.remove(); }
+}
+
+$("p-script").onsubmit = (e) => { e.preventDefault(); fieldError("s-err", "");
+  if (!$("s-text").value.trim()) { fieldError("s-err", "Nhập ít nhất một dòng kịch bản."); $("s-text").focus(); return; }
+  const act = e.submitter?.dataset.act || "render";
+  busy(e.target, "Đang gửi…", async () => {
+    try {
+      const r = await api(act === "preview" ? "/api/videos/preview" : "/api/videos/script", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: $("s-text").value, title: $("s-title").value, caption: $("s-caption").value, add_cta: $("s-cta").checked,
+          shots: style() === "ankhang3d" ? scenesFromText().map((_, i) => shotPick[i] || null) : [] }) });
+      toast(act === "preview" ? `Đã nhận ${r.scenes} cảnh. Đang dựng ảnh từng cảnh để bạn duyệt.`
+        : `Đã nhận ${r.scenes} cảnh. ${style() === "ankhang3d" ? "Nền 3D đang dựng, khoảng 5–10 phút." : "Video đang được dựng, khoảng 2–4 phút."}`);
+      await refresh(); $("v-h").scrollIntoView({ block: "start" });
+    } catch (err) { fieldError("s-err", err.message); }
+  });
+};
+
+$("p-brief").onsubmit = (e) => { e.preventDefault(); fieldError("b-err", "");
+  if ($("b-brief").value.trim().length < 5) { fieldError("b-err", "Mô tả chủ đề dài hơn một chút (ít nhất 5 ký tự)."); $("b-brief").focus(); return; }
+  busy(e.target, "Đang giao…", async () => {
+    try {
+      await api("/api/videos/brief", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ brief: $("b-brief").value, audience: $("b-aud").value, platforms: picked("b-platforms") }) });
+      toast("Đã giao cho AI. Bài đăng sẽ chờ bạn duyệt trên trang này.");
+      refresh();
+    } catch (err) { fieldError("b-err", err.message); }
+  });
+};
+
+/* upload */
+const MAX = 1024 * 1024 * 1024;
+function pickFile(f) {
+  fieldError("u-err", "");
+  if (!f) return;
+  if (!f.type.startsWith("video/")) { fieldError("u-err", "File này không phải video."); return; }
+  if (f.size > MAX) { fieldError("u-err", "Video lớn hơn 1 GB."); return; }
+  if (uploadUrl) URL.revokeObjectURL(uploadUrl);
+  uploadUrl = URL.createObjectURL(f);
+  $("drop-title").textContent = f.name;
+  $("drop-sub").textContent = `${(f.size / 1048576).toFixed(1)} MB · bấm để đổi file khác`;
+  renderPreview();
+}
+$("u-file").onchange = () => pickFile($("u-file").files[0]);
+const drop = $("drop");
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f) { const dt = new DataTransfer(); dt.items.add(f); $("u-file").files = dt.files; pickFile(f); } });
+$("u-posts").onchange = () => { $("u-plat-wrap").hidden = !$("u-posts").checked; };
+
+$("p-upload").onsubmit = (e) => { e.preventDefault(); fieldError("u-err", "");
+  const f = $("u-file").files[0];
+  if (!f) { fieldError("u-err", "Chọn một file video trước."); return; }
+  busy(e.target, "Đang tải lên…", () => new Promise((resolve) => {
+    const fd = new FormData();
+    fd.append("file", f); fd.append("note", $("u-note").value);
+    fd.append("make_posts", $("u-posts").checked); fd.append("platforms", picked("u-platforms").join(","));
+    const xhr = new XMLHttpRequest(), bar = $("u-bar");
+    bar.hidden = false; bar.firstElementChild.style.width = "0";
+    xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) bar.firstElementChild.style.width = (ev.loaded / ev.total * 100) + "%"; };
+    xhr.onload = () => {
+      let data = {}; try { data = JSON.parse(xhr.responseText); } catch {}
+      if (xhr.status >= 200 && xhr.status < 300) {
+        toast(`Đã lưu video (${(data.bytes / 1048576).toFixed(1)} MB).` + (data.posts ? " " + data.posts : ""));
+        e.target.reset(); $("u-plat-wrap").hidden = true;
+        $("drop-title").textContent = "Kéo video vào đây, hoặc bấm để chọn"; $("drop-sub").textContent = "mp4, mov, webm, mkv, m4v · tối đa 1 GB";
+        uploadUrl = null; renderPreview(); refresh();
+      } else fieldError("u-err", typeof data.detail === "string" ? data.detail : `Lỗi ${xhr.status}`);
+      setTimeout(() => bar.hidden = true, 600); resolve();
+    };
+    xhr.onerror = () => { fieldError("u-err", "Mất kết nối khi tải lên. Thử lại nhé."); bar.hidden = true; resolve(); };
+    xhr.open("POST", "/api/videos/upload"); xhr.send(fd);
+  }));
+};
+
+/* ---------- player ---------- */
+function play(id, title) {
+  const v = $("player-video");
+  v.src = `/api/videos/${id}/file`; v.setAttribute("aria-label", title);
+  $("player").showModal(); v.play().catch(() => {});
+}
+$("player-close").onclick = () => $("player").close();
+$("player").addEventListener("close", () => { const v = $("player-video"); v.pause(); v.removeAttribute("src"); v.load(); });
+$("player").addEventListener("click", (e) => { if (e.target === $("player")) $("player").close(); });
+
+async function rerender(id) {
+  try { await api(`/api/videos/${id}/render`, { method: "POST" }); toast("Đã cho dựng lại."); } catch (err) { toast(err.message, false); }
+  refresh();
+}
+async function decideApproval(id, action) {
+  try { await api(`/api/approvals/${id}/${action}`, { method: "POST" }); toast(action === "approve" ? "Đã duyệt." : "Đã từ chối."); }
+  catch (err) { toast(err.message, false); }
+  refresh();
+}
+
+/* ---------- review the scene stills, edit / add / reorder scenes ---------- */
+let ACTIONS = {};
+const actionOptions = (shot, act, auto) => (ACTIONS[shot] || []).length
+  ? `<option value="">Tự động${auto && ACTIONS[shot].some(a => a.id === auto) ? `: ${esc(ACTIONS[shot].find(a => a.id === auto).label)}` : ""}</option>`
+    + ACTIONS[shot].map(a => `<option value="${a.id}" ${a.id === act ? "selected" : ""}>${esc(a.label)}</option>`).join("") : "";
+const ITEM_TYPES = [["heading", "Tiêu đề"], ["card", "Thẻ (có nhãn)"], ["step", "Bước"], ["pill", "Câu nhấn"],
+                    ["chip", "Dòng phụ"], ["big", "Ô to / hotline"], ["gift", "Quà"]];
+let PROJECTS = {}, reviewId = null, RV = {}, rvStart = "", rvUid = 0;
+const typeOptions = (t) => {
+  const list = ITEM_TYPES.some(([k]) => k === t) || t === "title" ? ITEM_TYPES : [...ITEM_TYPES, [t, t]];
+  return list.map(([k, l]) => `<option value="${k}" ${k === t || (t === "title" && k === "heading") ? "selected" : ""}>${esc(l)}</option>`).join("");
+};
+function itemRow(ii, it) {
+  return `<div class="rv-item" data-i="${ii}">
+    <select aria-label="Loại chữ" data-f="type">${typeOptions(it.type || "card")}</select>
+    <input aria-label="Nội dung chữ" data-f="text" value="${esc(it.text || "")}" maxlength="160" placeholder="Chữ hiện trên màn hình">
+    <input aria-label="Nhãn" data-f="tag" value="${esc(it.tag || "")}" maxlength="24" placeholder="Nhãn">
+    <button type="button" class="rv-x" data-del aria-label="Xoá dòng chữ này">×</button></div>`;
+}
+// one scene: RV[uid] = {src (saved index or null), narration, items, shot, image, sec}
+function sceneBox(uid) {
+  const sc = RV[uid], isNew = sc.src === null;
+  const img = isNew ? `<div class="rv-new">Cảnh mới<br><span>ảnh có sau khi lưu</span></div>`
+    : `<a href="${sc.image}" target="_blank" rel="noopener"><img src="${sc.image}" alt="Ảnh cảnh" loading="lazy"></a>`;
+  return `<figure data-uid="${uid}">
+    ${img}
+    <figcaption>
+      <div class="rv-top"><b data-label></b>
+        <span class="rv-tools">
+          <button type="button" class="rv-mv" data-up aria-label="Đưa cảnh lên">↑</button>
+          <button type="button" class="rv-mv" data-down aria-label="Đưa cảnh xuống">↓</button>
+          <label class="switch" style="font-size:12px"><input type="checkbox" data-drop> ${isNew ? "Xoá" : "Bỏ cảnh"}</label></span></div>
+      <div class="rv-lbl">Lời đọc</div>
+      <textarea data-narr aria-label="Lời đọc" maxlength="600" placeholder="Câu giọng đọc sẽ nói ở cảnh này">${esc(sc.narration || "")}</textarea>
+      <div class="rv-lbl">Chữ trên màn hình</div>
+      <div data-items>${(sc.items || []).map((it, k) => itemRow(k, it)).join("")}</div>
+      <button type="button" class="rv-add" data-add>+ Thêm chữ</button>
+      <div class="rv-row"><span class="rv-lbl" style="margin:0">Góc quay</span>
+        <select data-shot aria-label="Góc quay">${isNew ? `<option value="">Tự chọn theo lời</option>` : ""}${SHOTS.map(o => `<option value="${o.id}" ${o.id === sc.shot ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select></div>
+      <div class="rv-row" data-actrow ${(ACTIONS[sc.shot] || []).length ? "" : "hidden"}><span class="rv-lbl" style="margin:0">Hành động xe</span>
+        <select data-act aria-label="Hành động xe">${actionOptions(sc.shot, sc.action, sc.autoAction)}</select></div>
+      <button type="button" class="rv-add rv-addscene" data-addscene>+ Cảnh mới sau cảnh này</button>
+    </figcaption></figure>`;
+}
+function rvLabels() {
+  let k = 0;
+  document.querySelectorAll("#rv-grid figure").forEach(fig => {
+    const sc = RV[fig.dataset.uid], drop = fig.querySelector("[data-drop]").checked;
+    fig.classList.toggle("dropped", drop);
+    if (!drop) k++;
+    fig.querySelector("[data-label]").textContent = drop ? (sc.src === null ? "Cảnh mới (sẽ xoá)" : "Bỏ cảnh này")
+      : `Cảnh ${k}${sc.src === null ? " · mới" : sc.sec ? ` · ${sc.sec} giây` : ""}`;
+  });
+}
+function rvCollect() {
+  return [...document.querySelectorAll("#rv-grid figure")].map(fig => {
+    const sc = RV[fig.dataset.uid];
+    const items = [...fig.querySelectorAll(".rv-item")].map(row => {
+      const orig = sc.items?.[+row.dataset.i] || {};
+      const get = (f) => row.querySelector(`[data-f="${f}"]`).value;
+      return { ...orig, type: get("type"), text: get("text").trim(), tag: get("tag").trim() };
+    });
+    const shot = fig.querySelector("[data-shot]").value || null;
+    return { src: sc.src, narration: fig.querySelector("[data-narr]").value.trim(), shot,
+             action: (ACTIONS[shot] || []).length ? (fig.querySelector("[data-act]").value || null) : null,
+             items, drop: fig.querySelector("[data-drop]").checked };
+  });
+}
+const rvDirty = () => JSON.stringify(rvCollect()) !== rvStart;
+function rvMark() {
+  rvLabels();
+  const d = rvDirty();
+  $("rv-dirty").textContent = d ? "Có thay đổi chưa lưu: bấm Lưu sửa và dựng lại ảnh để xem kết quả."
+    : "Sửa lời, chữ hay góc quay của cảnh nào thì sửa ngay ở cảnh đó. Bấm ảnh để xem cỡ lớn.";
+  $("rv-dirty").style.color = d ? "#B45309" : "";
+}
+async function openReview(id) {
+  const p = PROJECTS[id]; if (!p || !p.preview?.length) return;
+  reviewId = id;
+  let script;
+  try { script = await api(`/api/videos/${id}/script`); } catch (err) { toast(err.message, false); return; }
+  const v = Date.now();
+  RV = {};
+  const uids = script.scenes.map((sc, i) => {
+    const uid = ++rvUid, pv = p.preview[i] || {};
+    RV[uid] = { src: i, narration: sc.narration, items: (sc.items || []).filter(it => it && typeof it === "object"),
+                shot: pv.shot || sc.shot, action: sc.action || "", autoAction: sc.action ? "" : pv.action, sec: pv.sec, image: `/api/videos/${id}/preview/${i + 1}?v=${v}` };
+    return uid;
+  });
+  const total = p.preview.reduce((a, s) => a + (s.sec || 0), 0);
+  $("rv-title").textContent = `Duyệt cảnh: ${p.title || p.brief}`;
+  $("rv-sub").textContent = `${p.preview.length} cảnh · khoảng ${Math.round(total)} giây. Mỗi ảnh là lúc mọi chữ của cảnh đã hiện.`;
+  $("rv-grid").innerHTML = uids.map(sceneBox).join("");
+  rvStart = JSON.stringify(rvCollect()); rvMark();
+  $("review").showModal();
+}
+$("rv-grid").addEventListener("input", rvMark);
+$("rv-grid").addEventListener("change", (e) => {
+  if (e.target.matches("[data-shot]")) {  // the car's actions depend on the place
+    const fig = e.target.closest("figure"), row = fig.querySelector("[data-actrow]"), sc = RV[fig.dataset.uid];
+    const keep = fig.querySelector("[data-act]").value;
+    row.querySelector("[data-act]").innerHTML = actionOptions(e.target.value, keep, e.target.value === sc.shot ? sc.autoAction : "");
+    row.hidden = !(ACTIONS[e.target.value] || []).length;
+  }
+  rvMark();
+});
+$("rv-grid").addEventListener("click", (e) => {
+  const fig = e.target.closest("figure"); if (!fig) return;
+  const sc = RV[fig.dataset.uid];
+  if (e.target.closest("[data-del]")) { e.target.closest(".rv-item").remove(); rvMark(); }
+  else if (e.target.closest("[data-add]")) {
+    sc.items = sc.items || [];
+    const ii = sc.items.push({}) - 1, box = fig.querySelector("[data-items]");
+    box.insertAdjacentHTML("beforeend", itemRow(ii, { type: "card", text: "" }));
+    box.lastElementChild.querySelector('[data-f="text"]').focus(); rvMark();
+  } else if (e.target.closest("[data-addscene]")) {
+    const uid = ++rvUid;
+    RV[uid] = { src: null, narration: "", items: [{ type: "heading", text: "" }], shot: "" };
+    fig.insertAdjacentHTML("afterend", sceneBox(uid));
+    const added = fig.nextElementSibling;
+    added.scrollIntoView({ block: "nearest", behavior: "smooth" }); added.querySelector("[data-narr]").focus(); rvMark();
+  } else if (e.target.closest("[data-up]") && fig.previousElementSibling) { fig.previousElementSibling.before(fig); rvMark(); }
+  else if (e.target.closest("[data-down]") && fig.nextElementSibling) { fig.nextElementSibling.after(fig); rvMark(); }
+});
+const closeReview = () => { if (!rvDirty() || confirm("Bỏ các thay đổi chưa lưu?")) $("review").close(); };
+$("review-close").onclick = closeReview;
+$("review").addEventListener("click", (e) => { if (e.target === $("review")) closeReview(); });
+$("review").addEventListener("cancel", (e) => { e.preventDefault(); closeReview(); });
+$("rv-redo").onclick = async () => {
+  if (!rvDirty()) { toast("Chưa sửa gì.", false); return; }
+  // a new scene left empty and ticked is simply dropped; one left empty and unticked needs words
+  const scenes = rvCollect().filter(s => !(s.src === null && (s.drop || (!s.narration && !s.items.some(i => i.text)))));
+  if (scenes.some(s => !s.drop && !s.narration)) { toast("Cảnh nào giữ lại cũng cần có lời đọc.", false); return; }
+  if (scenes.every(s => s.drop)) { toast("Phải giữ lại ít nhất một cảnh.", false); return; }
+  try {
+    const r = await api(`/api/videos/${reviewId}/preview`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ scenes }) });
+    toast(`Đã lưu ${r.scenes} cảnh. Đang dựng lại ảnh, chưa tới một phút.`); rvStart = JSON.stringify(rvCollect()); $("review").close();
+  } catch (err) { toast(err.message, false); return; }
+  refresh();
+};
+$("rv-render").onclick = async () => {
+  if (rvDirty()) { toast("Bạn có thay đổi chưa lưu: bấm Lưu sửa và dựng lại ảnh để xem trước đã.", false); return; }
+  try { await api(`/api/videos/${reviewId}/render`, { method: "POST" }); toast("Đã duyệt. Video 3D đang dựng, khoảng 5–10 phút."); $("review").close(); }
+  catch (err) { toast(err.message, false); }
+  refresh();
+};
+
+/* ---------- lists ---------- */
+let seen = new Set(), lastStatus = {}, lastHtml = {};
+function setHtml(id, html) { if (lastHtml[id] !== html) { $(id).innerHTML = html; lastHtml[id] = html; } }
+function videoCard(p) {
+  const title = p.title || p.brief;
+  const ready = p.has_file && ["rendered", "uploaded"].includes(p.status);
+  let thumb;
+  if (ready) {
+    const img = p.has_cover ? `<img src="/api/videos/${p.id}/cover" alt="" loading="lazy">`
+                            : `<video src="/api/videos/${p.id}/file#t=0.5" preload="metadata" muted aria-hidden="true"></video>`;
+    thumb = `<div class="thumb">${img}<button class="play" data-play="${p.id}" aria-label="Xem video ${esc(title)}"><span>${icon("play", 26)}</span></button></div>`;
+  } else if (p.status === "preview" && p.preview?.length) {
+    thumb = `<div class="thumb"><img src="/api/videos/${p.id}/preview/1?v=${encodeURIComponent(p.stage || "")}${p.preview.length}${encodeURIComponent(p.preview[0].shot || "")}" alt="" loading="lazy">
+      <button class="play" data-review="${p.id}" aria-label="Duyệt ${p.preview.length} cảnh của ${esc(title)}"><span>${icon("check", 24)}</span></button></div>`;
+  } else if (p.status === "failed") {
+    thumb = `<div class="thumb failed">${icon("alert", 28)}<div>${esc((p.error || "Dựng lỗi").split("\n").filter(Boolean).slice(-1)[0].slice(0, 160))}</div></div>`;
+  } else {
+    thumb = `<div class="thumb working">${icon("car", 34)}<div style="margin-top:8px;font-weight:700">${["rendering", "previewing"].includes(p.status) && p.stage ? esc(p.stage) : p.status === "previewing" ? "Đang dựng ảnh cảnh…" : p.status === "rendering" ? "Đang dựng…" : "Đang xếp hàng…"}</div>${p.style === "ankhang3d" ? '<div class="help" style="margin-top:4px">An Khang 3D</div>' : ""}</div>`;
+  }
+  const actions = ready
+    ? `<a class="btn btn-ghost" href="/api/videos/${p.id}/file" download>${icon("down", 16)} Tải về</a>`
+    : p.status === "preview" ? `<button class="btn btn-ghost" data-review="${p.id}">${icon("check", 16)} Duyệt ${p.preview?.length || ""} cảnh</button>`
+    : p.status === "failed" && p.assets?.source !== "upload" ? `<button class="btn btn-ghost" data-redo="${p.id}">${icon("redo", 16)} Dựng lại</button>` : "";
+  const anim = seen.has(p.id) ? ' style="animation:none"' : "";
+  return `<article class="vcard"${anim}>${thumb}<div class="vbody"><h3>${esc(title)}</h3>
+    <div class="meta">${badge(p.status)}<span>${ago(p.created_at)}</span></div>
+    ${p.assets?.source === "upload" ? '<div class="help" style="margin:0">Video tải lên</div>' : ""}
+    ${actions ? `<div class="vact">${actions}</div>` : ""}</div></article>`;
+}
+
+async function refresh() {
+  try {
+    const [v, ap] = await Promise.all([api("/api/videos"), api("/api/approvals")]);
+    for (const p of v.projects) {
+      const before = lastStatus[p.id];
+      if (before && before !== p.status && p.status === "rendered") toast(`Video “${p.title || p.brief}” đã dựng xong.`);
+      if (before && before !== p.status && p.status === "preview") toast(`Ảnh ${p.preview?.length || ""} cảnh của “${p.title || p.brief}” đã xong, bấm Duyệt cảnh.`);
+      if (before && before !== p.status && p.status === "failed") toast(`Video “${p.title || p.brief}” bị lỗi khi dựng.`, false);
+      lastStatus[p.id] = p.status;
+    }
+    $("v-count").textContent = v.projects.length;
+    setHtml("videos", v.projects.length ? `<div class="grid">${v.projects.map(videoCard).join("")}</div>`
+      : `<div class="empty"><div class="ic">${icon("film", 26)}</div><b>Chưa có video nào</b><div>Tạo video đầu tiên ở khung phía trên.</div></div>`);
+    v.projects.forEach(p => seen.add(p.id));
+    PROJECTS = Object.fromEntries(v.projects.map(p => [p.id, p]));
+
+    setHtml("runs", v.runs.length ? v.runs.map(r => `<div class="item"><div class="top"><b>${esc(r.brief)}</b>${badge(r.status)}</div>
+        <div class="stepline">${Object.entries(r.steps).map(([k, s]) => `<span class="badge ${(STATUS[s] || [0, "idle"])[1]}">${esc(STEP_NAMES[k] || k)}</span>`).join("")}</div></div>`).join("")
+      : `<div class="empty" style="padding:20px">Chưa có yêu cầu nào.</div>`);
+
+    setHtml("posts", v.posts.length ? v.posts.map(p => `<div class="item"><div class="top"><b>${esc(PLATFORM_NAMES[p.platform] || p.platform)}</b>${badge(p.status)}</div>
+        <p>${esc(p.content)}</p></div>`).join("")
+      : `<div class="empty" style="padding:20px">Chưa có bài đăng nào.</div>`);
+
+    $("approvals-card").hidden = !ap.length;
+    $("ap-count").textContent = ap.length;
+    setHtml("approvals", ap.map(a => `<div class="approval"><div><b>${esc(a.tool)}</b><div class="help" style="margin:2px 0 0">${esc(a.reason)}</div>
+        <pre>${esc(JSON.stringify(a.input, null, 1).slice(0, 800))}</pre></div>
+        <div class="btns"><button class="btn btn-primary" style="min-height:44px;padding:0 16px" data-approve="${a.id}">${icon("check", 18)} Duyệt</button>
+        <button class="btn btn-ghost" style="min-height:44px" data-deny="${a.id}">${icon("x", 18)} Từ chối</button></div></div>`).join(""));
+  } catch (err) { console.error(err); }
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-play],[data-redo],[data-approve],[data-deny],[data-review]");
+  if (!t) return;
+  if (t.dataset.review) openReview(t.dataset.review);
+  else if (t.dataset.play) play(t.dataset.play, t.getAttribute("aria-label"));
+  else if (t.dataset.redo) rerender(t.dataset.redo);
+  else if (t.dataset.approve) decideApproval(t.dataset.approve, "approve");
+  else if (t.dataset.deny) decideApproval(t.dataset.deny, "deny");
+});
+
+/* ---------- boot ---------- */
+(async () => {
+  try {
+    const s = await api("/api/status");
+    STATE = s;
+    $("brand-name").textContent = s.brand;
+    document.title = `${s.brand} · Tạo video`;
+    $("logo").innerHTML = s.has_logo ? `<img src="/api/brand/logo" alt="Logo ${esc(s.brand)}">` : `<span class="mark">${icon("car")}</span>`;
+    if (s.hotline) { $("chip-hotline").hidden = false; $("chip-hotline").lastElementChild.textContent = s.hotline; }
+    else $("cta-row").hidden = true;
+    const ai = $("chip-ai");
+    ai.classList.toggle("off", !s.model_ready);
+    ai.lastElementChild.textContent = s.model_ready ? "AI sẵn sàng" : "AI chưa có API key";
+    $("no-key").hidden = s.model_ready; $("ai-tag").hidden = s.model_ready;
+    const sh = await api("/api/shots"); SHOTS = sh.shots; ACTIONS = sh.actions || {};
+    STYLE = sh.style === "ankhang3d" ? "ankhang3d" : "tiktok"; applyStyle();
+  } catch (err) { toast("Không kết nối được máy chủ harness.", false); }
+  pills("b-platforms", ["tiktok", "facebook"]);
+  pills("u-platforms", ["tiktok"]);
+  setMode("script");
+  await refresh();
+  setInterval(() => { if (!document.hidden) refresh(); }, 5000);
+})();
+</script>
+</body>
+</html>

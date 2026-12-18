@@ -1,0 +1,50 @@
+{
+  "hook": "Trời mưa mà bật đèn khẩn cấp khi đang chạy? Sai rồi!",
+  "title": "3 mẹo lái xe mùa mưa (số 1 nhiều người làm sai)",
+  "scenes": [
+    {
+      "visual": "Cận cảnh nút đèn khẩn cấp bị bấm, đèn nháy cả hai bên; chữ đỏ 'SAI' đóng dấu lên màn hình",
+      "narration": "Trời mưa mà bật đèn khẩn cấp khi đang chạy? Sai rồi!",
+      "duration_s": 3.0
+    },
+    {
+      "visual": "Góc nhìn từ xe phía sau: xe trước nháy hazard rồi bất ngờ chuyển làn; dấu hỏi xuất hiện",
+      "narration": "Đèn khẩn cấp làm xe sau không biết bạn đang rẽ, chuyển làn hay dừng lại.",
+      "duration_s": 5.0
+    },
+    {
+      "visual": "Tay vặn công tắc đèn sang chiếu gần; text overlay '1. Đèn chiếu gần'",
+      "narration": "Mẹo một: bật đèn chiếu gần, và chỉ dùng xi-nhan khi rẽ hoặc chuyển làn.",
+      "duration_s": 5.0
+    },
+    {
+      "visual": "Flycam đường mưa, hai xe nối đuôi; vạch khoảng cách giãn ra gấp đôi; text '2. Khoảng cách x2'",
+      "narration": "Mẹo hai: đường ướt phanh ăn kém hơn, nên giảm tốc và giữ khoảng cách gấp đôi bình thường.",
+      "duration_s": 6.0
+    },
+    {
+      "visual": "Bánh xe lướt qua vũng nước lớn bắn tung tóe; tay giữ vô-lăng thẳng, chân rời chân ga; text '3. Nhả ga – giữ thẳng'",
+      "narration": "Mẹo ba: nếu thấy vô-lăng nhẹ bẫng vì xe trượt nước, nhả ga từ từ, giữ lái thẳng, đừng phanh gấp.",
+      "duration_s": 7.0
+    },
+    {
+      "visual": "Xe ra khỏi vũng nước, chạy ổn định; chân đạp phanh nhẹ",
+      "narration": "Đợi lốp bám đường trở lại rồi mới phanh nhẹ.",
+      "duration_s": 4.0
+    },
+    {
+      "visual": "Tổng kết 3 mẹo dạng thẻ; nút lưu và chia sẻ nhấp nháy; logo DriverVideo",
+      "narration": "Lưu lại cho mùa mưa, và gửi cho người hay chạy xe đêm mưa nhé!",
+      "duration_s": 4.0
+    }
+  ],
+  "caption": "Trời mưa đừng bật đèn khẩn cấp khi đang chạy! 3 mẹo lái xe mùa mưa ai cũng nên biết 🌧️🚗",
+  "hashtags": [
+    "#laixe",
+    "#laixeantoan",
+    "#muamua",
+    "#meolaixe",
+    "#driverVideo"
+  ],
+  "aspect_ratio": "9:16"
+}
