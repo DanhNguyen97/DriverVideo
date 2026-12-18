@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "whisper": {
+      "commit": "7e76370418c652bea0e656b351cdc1644b446fee",
+      "computedHash": "b8b02754b07919ee9a198cd0a9f7a579e5417c49e2b610ebd9a4eaf9ada3381a",
+      "skillPath": "skills/whisper/SKILL.md",
+      "source": "TerminalSkills/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
