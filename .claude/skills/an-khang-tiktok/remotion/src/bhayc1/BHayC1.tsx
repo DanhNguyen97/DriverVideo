@@ -20,11 +20,11 @@ type Props = z.infer<typeof bc1Schema>;
 export const CUT = [0, 90, 270, 420, 540, 840, 1020, 1230, 1470];
 export const BC1_TOTAL = CUT[CUT.length - 1];
 
-const C = { green: "#1B7A3A", deep: "#0F4D25", lime: "#A3E635", ink: "#0F3D21", paper: "#FFFFFF", shadow: "0 14px 34px rgba(0,0,0,0.28)" };
-const FONT = "Be Vietnam Pro";
+export const C = { green: "#1B7A3A", deep: "#0F4D25", lime: "#A3E635", ink: "#0F3D21", paper: "#FFFFFF", shadow: "0 14px 34px rgba(0,0,0,0.28)" };
+export const FONT = "Be Vietnam Pro";
 const pop = Easing.bezier(0.16, 1, 0.3, 1);
 
-const useFonts = () => {
+export const useFonts = () => {
   const { delayRender, continueRender, cancelRender } = useDelayRender();
   const [h] = useState(() => delayRender("fonts"));
   useEffect(() => {
@@ -34,7 +34,7 @@ const useFonts = () => {
 };
 
 // entrance (spring: scale + rise + fade) and a fast exit before the scene's cut
-const useIn = (delay: number, dur: number) => {
+export const useIn = (delay: number, dur: number) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: f - delay, fps, config: { damping: 14, stiffness: 160, mass: 0.7 } });
@@ -42,7 +42,7 @@ const useIn = (delay: number, dur: number) => {
   return { opacity: Math.min(1, p * 1.4) * out, transform: `translateY(${(1 - p) * 40}px) scale(${0.85 + 0.15 * p})` };
 };
 
-const Title: React.FC<{ delay?: number; dur: number; children: React.ReactNode; size?: number }> = ({ delay = 0, dur, children, size = 74 }) => {
+export const Title: React.FC<{ delay?: number; dur: number; children: React.ReactNode; size?: number }> = ({ delay = 0, dur, children, size = 74 }) => {
   const s = useIn(delay, dur);
   return (
     <div style={{ ...s, background: C.green, borderRadius: 34, padding: "26px 40px", maxWidth: 940, boxShadow: C.shadow, border: "5px solid rgba(255,255,255,0.9)",
@@ -51,16 +51,16 @@ const Title: React.FC<{ delay?: number; dur: number; children: React.ReactNode; 
     </div>
   );
 };
-const Hi: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: C.lime }}>{children}</span>;
+export const Hi: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: C.lime }}>{children}</span>;
 
-const Pill: React.FC<{ delay: number; dur: number; children: React.ReactNode; size?: number }> = ({ delay, dur, children, size = 64 }) => {
+export const Pill: React.FC<{ delay: number; dur: number; children: React.ReactNode; size?: number }> = ({ delay, dur, children, size = 64 }) => {
   const s = useIn(delay, dur);
   return (
     <div style={{ ...s, background: C.lime, color: C.deep, fontFamily: FONT, fontWeight: 900, fontSize: size, padding: "14px 46px", borderRadius: 999,
       border: `5px solid ${C.deep}`, boxShadow: `0 8px 0 ${C.deep}, ${C.shadow}` }}>{children}</div>
   );
 };
-const Sub: React.FC<{ delay: number; dur: number; children: React.ReactNode }> = ({ delay, dur, children }) => {
+export const Sub: React.FC<{ delay: number; dur: number; children: React.ReactNode }> = ({ delay, dur, children }) => {
   const s = useIn(delay, dur);
   return (
     <div style={{ ...s, background: "rgba(255,255,255,0.94)", color: C.ink, fontFamily: FONT, fontWeight: 800, fontSize: 40, padding: "14px 30px", borderRadius: 20, boxShadow: C.shadow }}>
@@ -68,7 +68,7 @@ const Sub: React.FC<{ delay: number; dur: number; children: React.ReactNode }> =
     </div>
   );
 };
-const Row: React.FC<{ delay: number; dur: number; children: React.ReactNode }> = ({ delay, dur, children }) => {
+export const Row: React.FC<{ delay: number; dur: number; children: React.ReactNode }> = ({ delay, dur, children }) => {
   const s = useIn(delay, dur);
   return (
     <div style={{ ...s, width: 900, display: "flex", alignItems: "center", gap: 22, background: C.paper, borderRadius: 24, padding: "22px 30px",
@@ -104,7 +104,7 @@ const Gift: React.FC<{ delay: number; dur: number; g: keyof typeof glyph; label:
   );
 };
 
-const Header = () => {
+export const Header = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: f, fps, config: { damping: 13 } });
@@ -118,7 +118,7 @@ const Header = () => {
   );
 };
 
-const Col: React.FC<{ top: number; gap?: number; children: React.ReactNode }> = ({ top, gap = 26, children }) => (
+export const Col: React.FC<{ top: number; gap?: number; children: React.ReactNode }> = ({ top, gap = 26, children }) => (
   <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: top, gap }}>{children}</AbsoluteFill>
 );
 
@@ -145,7 +145,7 @@ const Badge2027: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-const Bubble: React.FC<{ delay: number; dur: number }> = ({ delay, dur }) => {
+export const Bubble: React.FC<{ delay: number; dur: number }> = ({ delay, dur }) => {
   const s = useIn(delay, dur);
   return (
     <div style={{ ...s, display: "flex", alignItems: "center", gap: 10 }}>

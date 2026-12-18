@@ -49,7 +49,7 @@ CarPose carC(float lf){
 inline float carAz(float f){return -f*.17f;}
 
 // ---------------- camera ----------------
-struct Pose{V p,t;float off,tilt,blur;};
+struct Pose{V p,t;float off,tilt,blur;float lens=2.31f;};
 Pose poseA(float f){float z=carAz(f);return {{3.6f-f*.006f,3.4f,z+12.5f},{1.6f,.9f,z-4},-300,.35f,.00025f};}
 Pose poseB(float lf){
   float zc=-clampf(carB(lf).travel,12,26);
@@ -168,7 +168,7 @@ void parkingCourse(Film&s){
 }
 
 bool inZone(float x,float z){
-  return fabsf(x)<7.6f||(x>-30&&x<-7&&z>-56&&z<-24)||(x>7&&x<16&&z>-62&&z<14)||(x>BX-9&&x<BX+34&&z>-50&&z<14)||(x>CX-9&&x<CX+9&&z>-16&&z<14);
+  return (x>62&&x<122&&z>-30&&z<6)||fabsf(x)<7.6f||(x>-30&&x<-7&&z>-56&&z<-24)||(x>7&&x<16&&z>-62&&z<14)||(x>BX-9&&x<BX+34&&z>-50&&z<14)||(x>CX-9&&x<CX+9&&z>-16&&z<14);
 }
 struct Tree{float x,z,s;int kind;V c;};
 vector<Tree> TREES;

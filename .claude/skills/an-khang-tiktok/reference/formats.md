@@ -23,9 +23,21 @@ File: `src/bhayc1/BHayC1.tsx`. Props: hotline, khaiGiang, traTruoc, uuDai.
 - Thành phần: Title (khung xanh viền trắng), Pill (xanh chanh viền đậm), Sub, Row (thẻ có dấu tick), Gift (ô quà có
   hình vẽ — không dùng emoji), GearH (cần số chữ H), Badge2027, Bubble (thầy người que + lời thoại).
 
+## 3. `A1Pov` — POV thi sa hình xe máy A1, giọng HoaiMy (≈53 s)
+File: `src/a1pov/A1Pov.tsx` + `engine/film_a1pov.cpp` (renderer `render_a1pov`). Props: hotline, giaKham.
+- Mốc cảnh tính từ độ dài giọng: sửa `VO_LEN[]` trong `.tsx`, rồi ghi cùng mốc vào `engine/cuts3.txt` (8 số, khung).
+  Renderer đọc `cuts3.txt` lúc chạy, không cần build lại.
+- Cảnh 0–3 là MỘT chặng chạy POV liền mạch (`route()`): xuất phát (xi-nhan trái nhấp nháy) → vòng số 8 rẽ phải trước →
+  đường thẳng 18 m → bật xi-nhan phải. Ống kính POV góc rộng (`lens .98`), mắt người lái 1,56 m, xe nghiêng khi vào cua.
+- Cảnh 4: góc ngoài, người lái áo xanh chao xe rồi chống chân (chớp đỏ + "−5"). Cảnh 5: toà nhà trường (khám sức khỏe).
+  Cảnh 6: kêu gọi Zalo. Có dòng "Theo Thông tư …" trên màn hình cho mọi câu về luật.
+- Thành phần mới: ErrorTag (nhãn lỗi đỏ), Blinker (mũi tên xi-nhan nhấp nháy), Minus5, Source (ghi nguồn).
+  Dùng gạch nối không ngắt dòng `xi\u2011nhan` để chữ không bị tách.
+
 ## Cảnh 3D có sẵn trong thế giới (world.inc)
 Đường chính hai làn (x=0), dốc đề-pa có vạch dừng + biển (x=40), bãi ghép ngang có ô vàng + cọc (x=−40),
 toà nhà trường có bảng hiệu logo + hotline (x=−17, z=−40), nhà dân, cây, núi xa, xe tập lái vàng biển "TẬP LÁI",
-xe gia đình màu tùy chọn, xe tải C1 in logo, xe chạy ngược chiều, cọc cam.
+xe gia đình màu tùy chọn, xe tải C1 in logo, xe chạy ngược chiều, cọc cam, sân thi A1 (x=80, z=−15: hình số 8, đường thẳng, vạch cản, chòi, cờ), xe máy POV
+(tay lái, gương, đồng hồ, đèn xi-nhan) và xe máy + người lái góc ngoài (`props.inc`, `film_a1pov.cpp`).
 Camera hay dùng: bám sau xe, ngang hông xe, toàn cảnh dốc, nhìn thẳng từ trên bãi đỗ, bay vòng trên cao,
 quay vòng quanh xe đậu, nâng dần lên bảng hiệu. Chuyển cảnh = camera bay liền mạch (FLY≈30 khung, cung nâng lên).

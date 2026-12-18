@@ -1,3 +1,4 @@
+import { A1_TOTAL, A1Pov, a1Schema } from "./a1pov/A1Pov";
 import { BC1_TOTAL, BHayC1, bc1Schema } from "./bhayc1/BHayC1";
 import React from "react";
 import { Composition, Folder } from "remotion";
@@ -11,6 +12,16 @@ import { MEO_TOTAL, MeoDePaGhepNgang, meoSchema } from "./depa/MeoDePaGhepNgang"
 export const Root: React.FC = () => (
   <>
     <Folder name="TikTok">
+        <Composition
+          id="A1Pov"
+          component={A1Pov}
+          schema={a1Schema}
+          durationInFrames={A1_TOTAL}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ hotline: "0888 212 488", giaKham: "chỉ 250K" }}
+        />
         <Composition
           id="BHayC1"
           component={BHayC1}
